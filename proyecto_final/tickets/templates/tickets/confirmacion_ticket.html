@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ticket Creado</title>
+</head>
+<body>
+    <h2>¡Ticket Creado Exitosamente!</h2>
+
+    <p><strong>Ticket ID:</strong> {{ ticket.id }}</p>
+    <p><strong>Creado por:</strong> {{ ticket.usuario.username }}</p>
+    <p><strong>Fecha de creación:</strong> {{ ticket.fecha_creacion }}</p>
+    <p><strong>Hora de creación:</strong> {{ ticket.fecha_creacion|date:"H:i" }}</p>
+
+    <p><strong>Descripción:</strong> {{ ticket.descripcion }}</p>
+    
+    <p><strong>Estado:</strong> {{ ticket.estado }}</p>
+
+    <p><strong>Imagen Adjunta:</strong></p>
+    {% if ticket.imagen %}
+        <img src="{{ ticket.imagen.url }}" alt="Imagen del Ticket" style="width: 200px; height: auto;">
+    {% else %}
+        <p>No se ha adjuntado ninguna imagen.</p>
+    {% endif %}
+
+    <p><strong>Mensaje:</strong> El ticket ha sido abierto y está en proceso.</p>
+
+    <p><a href="{% url 'home' %}">Volver al inicio</a></p>
+</body>
+</html>

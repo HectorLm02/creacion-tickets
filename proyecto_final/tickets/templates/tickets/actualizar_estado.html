@@ -1,0 +1,21 @@
+<!-- templates/tickets/actualizar_estado.html -->
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Actualizar Estado del Ticket</title>
+</head>
+<body>
+    <h1>Actualizar Estado del Ticket #{{ ticket.id }}</h1>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Actualizar Estado</button>
+    </form>
+
+    <br>
+    <a href="{% url 'login' ticket.id %}">Volver al detalle del ticket</a>
+</body>
+</html>
